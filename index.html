@@ -6,27 +6,36 @@ body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#8
 .box{padding:28px 20px;max-width:420px}
 h1{font-size:28px;margin:14px 0 6px}
 p{font-size:17px;line-height:1.45;opacity:.95}
-a.btn{display:block;background:#f4c430;color:#5a0a0d;font-weight:700;font-size:20px;padding:16px;border-radius:14px;text-decoration:none;margin:22px 0 12px}
-.hint{display:none;background:rgba(0,0,0,.25);border-radius:12px;padding:14px;font-size:16px}
+.btn{display:block;width:100%;box-sizing:border-box;border:0;background:#f4c430;color:#5a0a0d;font-weight:700;font-size:20px;padding:16px;border-radius:14px;text-decoration:none;margin:22px 0 12px;font-family:inherit}
+.btn2{background:transparent;color:#fff;border:2px solid #f4c430;font-size:17px;margin-top:0}
 .star{font-size:54px;color:#f4c430}
-</style></head><body><div class="box">
+.arrow{display:none;position:fixed;top:6px;right:10px;left:10px;text-align:right;font-size:17px;font-weight:700;line-height:1.35}
+.arrow b{display:inline-block;font-size:40px;color:#f4c430;animation:up 1s infinite}
+@keyframes up{50%{transform:translate(4px,-6px)}}
+.ios .arrow{display:block}
+.ios .box{padding-top:110px}
+</style></head><body><div class="arrow"><b>↗</b><br>Нажмите <b style="font-size:22px;animation:none">⋯</b> вверху справа<br>и выберите «Открыть в браузере»</div>
+<div class="box">
 <div class="star">★</div>
 <h1>Дневник СССР</h1>
 <p>Продолжения историй, рецепты по ГОСТу и тёплые воспоминания каждый день</p>
 <a class="btn" id="go" href="#">Открыть в Telegram</a>
-<div class="hint" id="hint">Если кнопка не сработала, нажмите <b>⋯</b> вверху справа и выберите <b>«Открыть в браузере»</b>. Затем нажмите кнопку ещё раз.</div>
+<button class="btn btn2" id="copy">Скопировать ссылку</button>
+<p id="msg" style="font-size:15px"></p>
 </div>
 <script>
 var INVITE = new URLSearchParams(location.search).get('l') || 'VE3AwwAma703Nzcy';
 var https = 'https://t.me/+' + INVITE, tg = 'tg://join?invite=' + INVITE;
-var ua = navigator.userAgent || '', inApp = /TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV/i.test(ua);
+var ua = navigator.userAgent || '', inApp = /TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|Line\//i.test(ua);
 var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
-function open(){
-if (android) { location.href = 'intent://join?invite=' + INVITE + '#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=' + encodeURIComponent(https) + ';end'; }
-else if (ios && inApp) { location.href = 'x-safari-' + https; setTimeout(function(){ location.href = tg; }, 600); }
-else { location.href = tg; setTimeout(function(){ location.href = https; }, 800); }
-setTimeout(function(){ document.getElementById('hint').style.display = 'block'; }, 1500);
-}
-document.getElementById('go').addEventListener('click', function(e){ e.preventDefault(); open(); });
-if (inApp) document.getElementById('hint').style.display = 'block';
+var go = document.getElementById('go'), msg = document.getElementById('msg');
+if (ios && inApp) { document.body.className = 'ios'; go.href = https; }
+else if (ios) { go.href = https; }
+else if (android) { go.href = 'intent://join?invite=' + INVITE + '#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=' + encodeURIComponent(https) + ';end'; }
+else { go.href = https; }
+document.getElementById('copy').addEventListener('click', function(){
+var done = function(){ msg.textContent = 'Ссылка скопирована. Вставьте её в Safari или в поиск Telegram.'; };
+if (navigator.clipboard) navigator.clipboard.writeText(https).then(done, function(){ prompt('Скопируйте ссылку:', https); });
+else prompt('Скопируйте ссылку:', https);
+});
 </script></body></html>
